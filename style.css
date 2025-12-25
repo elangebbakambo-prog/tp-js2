@@ -1,0 +1,286 @@
+@import url("https://fonts.googleapis.com/css?family=Montserrat+Alternates&display=swap"); /* Importation de la police Montserrat Alternates depuis Google Fonts */
+
+/* --------------------------------------- */
+/* Règles globales pour tous les éléments  */
+/* --------------------------------------- */
+* {
+  margin: 0; /* Supprime marges par défaut */
+  padding: 0; /* Supprime padding par défaut */
+  box-sizing: border-box; /* Les dimensions incluent padding et bordures */
+  font-family: "Montserrat Alternates", sans-serif; /* Police générale */
+}
+
+html {
+  scroll-behavior: smooth; /* Défilement fluide pour les ancres */
+}
+
+h2 {
+  margin: 0 0 20px 20px; /* Espace sous le titre et décalage gauche */
+  font-size: 2rem; /* Taille des titres */
+}
+
+body {
+  background: #eee; /* Couleur de fond globale */
+}
+
+/* --------------------------------------- */
+/* NAVIGATION                               */
+/* --------------------------------------- */
+nav {
+  width: 100%; /* Barre prend toute la largeur */
+  background: #34bdff; /* Couleur de la navbar */
+  box-shadow: 0 0 3px #333; /* Légère ombre */
+  position: fixed; /* Fixée en haut même au scroll */
+  z-index: 1000; /* Au-dessus des autres éléments */
+  height: 90px; /* Hauteur initiale */
+  transition: 0.2s ease; /* Transition fluide pour les changements */
+}
+
+.nav-elements {
+  display: flex; /* Affichage en ligne */
+  justify-content: space-between; /* Écarte les éléments */
+  align-items: center; /* Aligne verticalement */
+  width: 90%; /* Largeur interne */
+  height: 100%; /* Hauteur = navbar */
+  margin: auto; /* Centre horizontalement */
+}
+
+.nav-elements a {
+  color: #333; /* Couleur des liens */
+  text-decoration: none; /* Supprime le soulignement */
+}
+
+.nav-elements a:visited {
+  color: #333; /* Couleur quand le lien a été visité */
+}
+
+.nav-elements h2 {
+  transition: all 0.3s ease-in-out; /* Transition douce pour hover ou changement */
+}
+
+.nav-links {
+  display: flex; /* Menu horizontal */
+  justify-content: space-between; /* Écarte les liens */
+  list-style-type: none; /* Supprime puces */
+}
+
+.nav-links,
+h3 {
+  flex: 1; /* Prend toute la largeur disponible */
+  color: #333; /* Couleur du texte */
+}
+
+.nav-links li {
+  padding: 1rem; /* Espace interne pour cliquer facilement */
+  transition: all 0.2s ease; /* Animation fluide au hover */
+}
+
+.nav-elements h2:hover {
+  font-weight: 100; /* Effet hover léger sur le titre */
+}
+
+.nav-links li:hover {
+  transform: translateX(5px); /* Décale le lien de 5px vers la droite */
+  font-weight: bold; /* Met en gras */
+}
+
+/* Navbar qui rétrécit quand on scroll */
+nav.shrink {
+  height: 60px; /* Hauteur réduite */
+}
+
+/* --------------------------------------- */
+/* CONTENU ET PARAGRAPHES                  */
+/* --------------------------------------- */
+p {
+  text-align: justify; /* Texte justifié */
+}
+
+p::first-letter {
+  font-size: 1.5rem; /* Première lettre plus grande */
+  color: rgb(0, 144, 216); /* Couleur spécifique */
+}
+
+/* --------------------------------------- */
+/* SECTION ADAPT                             */
+/* --------------------------------------- */
+.adapt {
+  display: flex; /* Contenu en ligne */
+  padding: 6rem 1rem 1rem 0; /* Espace autour de la section */
+  margin-bottom: 3rem; /* Espace sous la section */
+}
+
+.dummy-adapt {
+  padding: 2rem 2rem 2rem 0; /* Padding interne pour le texte */
+}
+
+.adapt img {
+  width: 50%; /* Image prend moitié largeur */
+}
+
+/* --------------------------------------- */
+/* SECTION IMPROVISE                         */
+/* --------------------------------------- */
+.improvise {
+  padding: 1rem;
+  margin-bottom: 3rem;
+  display: flex; /* Alignement flex */
+  justify-content: center; /* Centré horizontalement */
+  align-items: center; /* Centré verticalement */
+  flex-direction: column; /* Les éléments empilés verticalement */
+}
+
+.improvise h1 {
+  text-align: center; /* Centré */
+  margin-bottom: 2rem;
+}
+
+#imgImprovise {
+  width: 60%; /* Image prend 60% largeur */
+  padding: 2rem;
+  opacity: 0; /* Invisible au départ */
+  transform: translateX(-200px); /* Décalée vers la gauche */
+  transition: 1s ease-in; /* Animation fluide */
+}
+
+/* Classe qui déclenche l'animation */
+#imgImprovise.active {
+  opacity: 1; /* Devient visible */
+  transform: translateX(0); /* Reviens à sa position normale */
+}
+
+/* --------------------------------------- */
+/* SECTION OVERCOME                          */
+/* --------------------------------------- */
+.overcome {
+  padding: 2rem;
+  background: rgba(52, 187, 255, 0.287); /* Fond transparent bleu clair */
+  display: flex; /* Flex vertical */
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.overcome h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.overcome img {
+  width: 90%; /* Image plus large */
+}
+
+/* --------------------------------------- */
+/* MEDIA QUERIES                             */
+/* --------------------------------------- */
+@media screen and (min-width: 1000px) {
+  main {
+    width: 75%; /* Contenu centré et limité */
+    margin: 0 auto;
+  }
+  .nav-elements {
+    width: 75%;
+  }
+}
+
+@media screen and (max-width: 999px) {
+  main {
+    padding: 0 2rem; /* Réduit padding sur tablettes */
+  }
+}
+
+/* --------------------------------------- */
+/* POP-UP                                   */
+/* --------------------------------------- */
+.pop-up {
+  position: fixed; /* Toujours visible au-dessus */
+  right: 1rem; /* À droite */
+  bottom: 2rem; /* En bas */
+  height: 250px;
+  width: 520px;
+  text-align: center;
+  background: linear-gradient(90deg, #30587a, rgb(36, 113, 180));
+  border-radius: 76% 24% 90% 10% / 20% 85% 15% 80%;
+  box-shadow: 0 5px 10px black;
+  opacity: 0; /* Invisible au départ */
+  transform: translateX(400px); /* Décalé vers la droite */
+  transition: 1s ease-out; /* Animation fluide */
+}
+
+.pop-up-container {
+  width: 100%;
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -45%); /* Centre le texte dans le pop-up */
+}
+
+.pop-up-container h3 {
+  color: white;
+  margin: 1rem;
+  font-size: 1.5rem;
+}
+
+/* Classe qui rend le pop-up visible */
+.pop-up.active {
+  opacity: 1; /* Devient visible */
+  transform: translateX(0); /* Revient à sa position normale */
+}
+
+/* --------------------------------------- */
+/* BOUTONS DU POP-UP                        */
+/* --------------------------------------- */
+.button-container input {
+  border: 1px solid #333;
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  box-shadow: 1px 2px 0 black;
+  outline: none;
+  font-size: 1.2rem;
+  transition: 0.5s;
+}
+
+.button-container input:focus {
+  background: rgb(211, 242, 251); /* Fond change au focus */
+}
+
+.button-container button {
+  border-radius: 15px;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  border: 1px solid #333;
+  outline: none;
+  cursor: pointer; /* Curseur main */
+  background: white;
+  box-shadow: 1px 2px 0 black;
+  transition: 0.3s;
+}
+
+.button-container button:hover {
+  background: rgb(211, 242, 251); /* Couleur au survol */
+  transform: translateX(-1px); /* Petit décalage */
+}
+
+.button-container button:active {
+  transform: scale(0.96); /* Réduction légère au clic */
+}
+
+.fa-times-circle {
+  position: absolute; /* Positionné dans le pop-up */
+  left: 2rem;
+  top: 0.7rem;
+  font-size: 1.7rem;
+  color: white;
+  text-shadow: 2px 2px 0px #333;
+  cursor: pointer; /* Curseur main */
+  transition: 0.3s;
+}
+
+.fa-times-circle:hover {
+  color: rgb(211, 242, 251);
+  transform: translateX(-1px);
+}
+
+.fa-times-circle:active {
+  transform: scale(1.5); /* Agrandit légèrement au clic */
+}
